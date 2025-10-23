@@ -65,10 +65,6 @@ class BaseResource:
 
     def get_action_full_url(self, action_name, *parts):
         action = self.get_action(action_name)
-        try:
-            url = action['url'].format(*parts)
-        except IndexError:
-            raise ActionURLMatchError('No url match for "{}"'.format(action_name))
 
         if self.append_slash and not url.endswith('/'):
             url += '/'
