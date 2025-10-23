@@ -116,9 +116,8 @@ class AsyncResource(BaseResource):
             self.add_action(action_name)
 
     def add_action(self, action_name):
-        async def action_method(self, *args, body=None, params=None,
-                                headers=None, action_name=action_name,
-                                **kwargs):
+        async def action_method(self, *args, body=None, params=None, headers=None,
+                          action_name=action_name, **kwargs):
             url = self.get_action_full_url(action_name, *args)
             method = self.get_action_method(action_name)
             if self.json_encode_body and body:
@@ -134,7 +133,6 @@ class AsyncResource(BaseResource):
             )
             request.params.update(self.params)
             request.headers.update(self.headers)
-            async with aiohttp.ClientSession() as session:
-                return await make_async_request(session, request)
+            return await make_async_request(self.session, request)
 
         setattr(self, action_name, MethodType(action_method, self))
