@@ -23,14 +23,6 @@ def make_request(session, request):
         **request.kwargs
     )
     content_type = client_response.headers.get('Content-Type', '')
-    if 'text' in content_type:
-        body = client_response.text
-    elif 'json' in content_type:
-        body = client_response.text
-        if body:
-            body = json.loads(body)
-    else:
-        body = client_response.content
 
     response = Response(
         url=client_response.url,
