@@ -11,17 +11,14 @@ logger = logging.getLogger(__name__)
 
 @handle_request_error
 def make_request(session, request):
+    """TODO: Implement this function"""
     logger.debug('operation=request_started, request=%r', request)
     method = request.method
     session_method = getattr(session, method.lower())
     client_response = session_method(
-        request.url,
-        params=request.params,
-        data=request.body,
-        headers=request.headers,
-        timeout=request.timeout,
-        **request.kwargs
-    )
+        request.url, params=request.params, data=request.body,
+        headers=request.headers, **request.kwargs)
+    
     content_type = client_response.headers.get('Content-Type', '')
     if 'text' in content_type:
         body = client_response.text
@@ -33,10 +30,10 @@ def make_request(session, request):
         body = client_response.content
 
     response = Response(
-        url=client_response.url,
+        url=str(client_response.url),
         method=method,
         body=body,
-        headers=client_response.headers,
+        headers=dict(client_response.headers),
         status_code=client_response.status_code,
         client_response=client_response
     )
